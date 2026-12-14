@@ -8,8 +8,8 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakart
 const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', weight: ['700'] })
 
 export const metadata: Metadata = {
-  title: 'اختبار أساسيات الذكاء الاصطناعي | Krenin LXP',
-  description: 'اختبار تفاعلي للمحاضرة الأولى حول أساسيات الذكاء الاصطناعي وهندسة التلقين، مع مؤقت ومراجعة تعليمية مفصلة.',
+  title: 'اختبارات الذكاء الاصطناعي | Krenin LXP',
+  description: 'اختبار أساسيات الذكاء الاصطناعي والامتحان الأسبوعي AI in Financial Markets — Week 1 مع مراجعة تعليمية خاصة.',
   generator: 'Krenin LXP',
   icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
 }

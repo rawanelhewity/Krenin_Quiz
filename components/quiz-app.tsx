@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, Clock3, Sparkles, X } from 'lucide-react'
+import WeeklyExam from '@/components/weekly-exam'
 
 type Question = {
   type: 'اختيار من متعدد' | 'صح / غلط'
@@ -98,6 +99,7 @@ const demoClassmates = [
 
 export default function QuizApp() {
   const [screen, setScreen] = useState<'intro' | 'quiz' | 'results'>('intro')
+  const [activeTab, setActiveTab] = useState<'quiz' | 'weekly-exam'>('quiz')
   const [answers, setAnswers] = useState<(number | null)[]>(Array(questions.length).fill(null))
   const [current, setCurrent] = useState(0)
   const [remaining, setRemaining] = useState(600)
@@ -144,7 +146,7 @@ export default function QuizApp() {
               <p className="mt-0.5 truncate text-sm font-bold sm:text-base">اختبار أساسيات الذكاء الاصطناعي</p>
             </div>
           </div>
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          {activeTab === 'quiz' && <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <div dir="ltr" className="rounded-full bg-accent px-3 py-1.5 text-sm font-bold text-accent-foreground" aria-live="polite">
               {screen === 'intro' ? '1 / 7' : `${current + 1} / 7`}
             </div>
@@ -152,12 +154,16 @@ export default function QuizApp() {
               <Clock3 className="size-4" aria-hidden="true" />
               <span className="font-mono text-sm font-bold tabular-nums" dir="ltr">{formatTime(remaining)}</span>
             </div>
-          </div>
+          </div>}
         </div>
-        {screen === 'quiz' && <div className="h-1 w-full bg-secondary" aria-label={`اكتمل ${Math.round(((current + 1) / questions.length) * 100)} بالمئة`}><div className="h-full bg-primary transition-all duration-300" style={{ width: `${((current + 1) / questions.length) * 100}%` }} /></div>}
+        <nav className="mx-auto flex max-w-5xl gap-2 px-4 pb-3 sm:px-6" role="tablist" aria-label="اختيار الاختبار">
+          <button id="quiz-tab" type="button" role="tab" aria-selected={activeTab === 'quiz'} aria-controls="quiz-panel" onClick={() => setActiveTab('quiz')} className={`min-h-11 rounded-xl px-5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${activeTab === 'quiz' ? 'bg-primary text-primary-foreground' : 'border border-border bg-card text-muted-foreground hover:bg-secondary'}`}>Quiz</button>
+          <button id="weekly-exam-tab" type="button" role="tab" aria-selected={activeTab === 'weekly-exam'} aria-controls="weekly-exam-panel" onClick={() => setActiveTab('weekly-exam')} className={`min-h-11 rounded-xl px-5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${activeTab === 'weekly-exam' ? 'bg-primary text-primary-foreground' : 'border border-border bg-card text-muted-foreground hover:bg-secondary'}`}>Weekly Exam</button>
+        </nav>
+        {activeTab === 'quiz' && screen === 'quiz' && <div className="h-1 w-full bg-secondary" aria-label={`اكتمل ${Math.round(((current + 1) / questions.length) * 100)} بالمئة`}><div className="h-full bg-primary transition-all duration-300" style={{ width: `${((current + 1) / questions.length) * 100}%` }} /></div>}
       </header>
 
-      <div className="mx-auto flex min-h-[calc(100vh-77px)] max-w-3xl flex-col px-4 pb-12 pt-8 sm:px-6 sm:pt-12">
+      <div id="quiz-panel" role="tabpanel" aria-labelledby="quiz-tab" className={`mx-auto flex min-h-[calc(100vh-77px)] max-w-3xl flex-col px-4 pb-12 pt-8 sm:px-6 sm:pt-12 ${activeTab === 'quiz' ? '' : 'hidden'}`}>
         {screen === 'intro' && <section className="my-auto rounded-2xl border border-border bg-card p-6 sm:p-10">
           <div className="mb-7 flex size-14 items-center justify-center rounded-2xl bg-accent text-accent-foreground"><BookOpen className="size-6" aria-hidden="true" /></div>
           <p className="mb-3 text-sm font-bold text-muted-foreground">مسار الذكاء الاصطناعي · المحاضرة الأولى</p>
@@ -278,6 +284,7 @@ export default function QuizApp() {
         </section>}
         <footer className="mt-10 border-t border-border pt-5 text-center text-xs text-muted-foreground">Krenin LXP <span className="mx-1">·</span> تعلّم بوعي، وراجع بإتقان</footer>
       </div>
+      <div id="weekly-exam-panel" role="tabpanel" aria-labelledby="weekly-exam-tab" className={activeTab === 'weekly-exam' ? '' : 'hidden'}><WeeklyExam /></div>
     </main>
   )
 }
